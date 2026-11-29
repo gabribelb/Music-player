@@ -8,28 +8,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Dezip
-        if: hashFiles('lecteur-android*.zip') != ''
-        run: unzip -o -q "lecteur-android*.zip"
+        if: hashFiles('*android*.zip') != ''
+        run: unzip -o -q "*android*.zip"
       - uses: actions/setup-java@v4
-        if: hashFiles('lecteur-android*.zip') != ''
+        if: hashFiles('*android*.zip') != ''
         with:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
-        if: hashFiles('lecteur-android*.zip') != ''
+        if: hashFiles('*android*.zip') != ''
         with:
           gradle-version: 8.9
       - name: Compile
-        if: hashFiles('lecteur-android*.zip') != ''
+        if: hashFiles('*android*.zip') != ''
         working-directory: lecteur-android
         run: gradle assembleRelease assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
-        if: hashFiles('lecteur-android*.zip') != ''
+        if: hashFiles('*android*.zip') != ''
         with:
           name: Lecteur-release
           path: lecteur-android/app/build/outputs/apk/release/*.apk
       - uses: actions/upload-artifact@v4
-        if: hashFiles('lecteur-android*.zip') != ''
+        if: hashFiles('*android*.zip') != ''
         with:
           name: Lecteur-debug
           path: lecteur-android/app/build/outputs/apk/debug/*.apk
@@ -39,25 +39,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Dezip
-        if: hashFiles('player-windows*.zip') != ''
+        if: hashFiles('*windows*.zip') != ''
         shell: pwsh
-        run: Get-ChildItem player-windows*.zip | ForEach-Object { Expand-Archive -Path $_.FullName -DestinationPath . -Force }
+        run: Get-ChildItem *windows*.zip | ForEach-Object { Expand-Archive -Path $_.FullName -DestinationPath . -Force }
       - uses: actions/setup-node@v4
-        if: hashFiles('player-windows*.zip') != ''
+        if: hashFiles('*windows*.zip') != ''
         with:
           node-version: 20
       - name: Install
-        if: hashFiles('player-windows*.zip') != ''
+        if: hashFiles('*windows*.zip') != ''
         working-directory: player-desktop
         run: npm install --no-audit --no-fund
       - name: Compile
-        if: hashFiles('player-windows*.zip') != ''
+        if: hashFiles('*windows*.zip') != ''
         working-directory: player-desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
         run: npx electron-builder --win --x64 --publish never
       - uses: actions/upload-artifact@v4
-        if: hashFiles('player-windows*.zip') != ''
+        if: hashFiles('*windows*.zip') != ''
         with:
           name: Player-Windows
           path: player-desktop/dist/*.exe
